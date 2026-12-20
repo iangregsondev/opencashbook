@@ -1,0 +1,58 @@
+name: Bug report
+description: Something is broken or gives the wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Replace real names, account numbers and amounts with made-up ones, in text, screenshots and files.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: For a wrong figure, give the amount you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For a wrong figure, give the correct amount and how you worked it out.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create an invoice for 100.00 with 20% tax
+        2. Record a payment of 50.00
+        3. Open the balance sheet
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Effect on the books
+      options:
+        - Records are lost or changed
+        - Figures are wrong
+        - Something doesn't work, but the records are right
+        - Display or wording only
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, and browser if it matters.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Check for personal or financial details first.

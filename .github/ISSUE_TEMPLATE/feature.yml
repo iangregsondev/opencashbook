@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest something new, or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should exist or change?
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: How would we know it's done? Leave blank if you're not sure.
+      placeholder: "- [ ] A part-paid invoice shows the amount still due"
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: How do you handle this today?
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything out of scope, examples or links. For a tax or accounting rule, give the country and link the official source.
