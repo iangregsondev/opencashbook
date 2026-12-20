@@ -1,0 +1,27 @@
+## Summary
+
+<!-- What changed and why, shown rather than told: a file tree, diff sketch or list. Keep prose brief. -->
+
+## Evidence
+
+<!-- Before and after: a screenshot for visual changes, otherwise a test that failed and now passes, or command output. Use made-up data only. -->
+
+- **Before:**
+- **After:**
+
+## Merge Danger
+
+**Door:**
+
+<!-- "Two-way" or "one-way", and why.
+Two-way: cheap to undo by reverting the PR.
+One-way: hard to undo, such as migrating or deleting stored data, changing posted entries, or breaking an export format. Say how to recover. -->
+
+**Blast Radius:**
+
+<!-- "None", "small", "medium" or "large", then who or what is affected if this goes wrong.
+If figures change (calculations, rounding, tax or reports), show a worked example with the old and new result. -->
+
+## Related issues
+
+<!-- "Closes #123" for each issue this PR completes, plain "#123" for issues it only relates to. -->
