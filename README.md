@@ -8,6 +8,8 @@ The first version will cover expenses and receipts, sales invoices, bank imports
 
 Despite the name, it keeps full double-entry books, not just a record of money in and out.
 
+It will be a web app with a Go backend, a React frontend and a PostgreSQL database. See the [architecture](docs/architecture.md) for how it fits together.
+
 ## License
 
 Copyright (C) 2026 Ian Gregson and contributors

@@ -11,6 +11,14 @@ For every change to files in this repo:
 
 Small wording fixes, such as typos and broken links, don't need an issue. Skip steps 1 and 2, and leave the number out of the branch name, such as `docs/fix-typo`. The PR fails the `Issue approved` check until it's labelled `no-issue-needed`: suggest the label to the maintainer, and add it only after they agree.
 
+## Architecture
+
+Read `docs/architecture.md` before writing code or deciding where a file goes. If a change makes it wrong, update it in the same PR.
+
+## Tests
+
+Write the test first, one behaviour at a time: run it and see it fail for the expected reason, then write the code that makes it pass. Never write all the tests up front, or the code before its test. See "Tests come first" in `docs/architecture.md` for the steps and the few exceptions.
+
 ## Agent skills
 
 ### Issue tracker
