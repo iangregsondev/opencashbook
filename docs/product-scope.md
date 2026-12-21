@@ -26,6 +26,7 @@ Someone can keep a realistic month of books for a made-up company, and the repor
 - **Export:** give the gestor the records they need.
 - **Backup and restore:** owners can do both themselves.
 - **Languages:** English first, with all app text and account names ready to translate.
+- **Source code link:** the app links to its own source code, and whoever runs it can change the link. Anyone who changes the app must offer their version's source code to everyone who uses it over a network.
 
 The books use double-entry accounting, are kept in euros and follow the *Plan General Contable de Pymes*.
 
