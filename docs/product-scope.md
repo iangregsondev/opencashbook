@@ -14,6 +14,7 @@ Someone can keep a realistic month of books for a made-up company, and the repor
 
 ## In the first version
 
+- **Users:** each person has their own sign-in, and an administrator decides who can access which company.
 - **Companies:** keep separate books for more than one company.
 - **Opening balances:** start from a company's existing position.
 - **Expenses:** record them, attach receipts and choose an IVA type, including reverse charge.

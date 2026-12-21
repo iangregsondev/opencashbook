@@ -14,6 +14,10 @@ _Avoid_: Organisation, tenant, workspace, account
 A person who signs in to opencashbook. A user can have access to more than one **Company**.
 _Avoid_: Account, member
 
+**Administrator**:
+A **User** who manages the installation: its users, its companies, and who has access to which **Company**. An administrator sees a company's books only if they have access to that company.
+_Avoid_: Super user, root
+
 **Gestor**:
 An outside professional who handles tax or accounting for a **Company**. A gestor may work for many companies.
 _Avoid_: Accountant, adviser

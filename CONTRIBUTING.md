@@ -52,6 +52,8 @@ Your PR must complete the whole issue and close it, with "Closes #123" in the de
 
 Fill in the [PR template](.github/pull_request_template.md), which appears when you open one. Code, docs and PRs are in English.
 
+Every change in behaviour needs a test, written before the code. See [Tests come first](docs/architecture.md#tests-come-first).
+
 The maintainer can turn down any PR, even one that follows this guide.
 
 ### Using AI
