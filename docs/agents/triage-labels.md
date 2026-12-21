@@ -23,4 +23,11 @@ Only the maintainer decides which triage label an issue gets. An agent can sugge
 3. **Starting work**: work starts only on `ready-for-agent` or `ready-for-human`. If an issue has neither, stop and tell the maintainer.
 4. **Waiting for information**: ask the question in a comment, and ask for the answer as a comment too, because an edited description can be missed. Make every other change to the issue, then add `needs-info` last: later comments and most other changes count as a reply. For a follow-up question, remove `needs-info`, ask, then add it again. Once a day, `.github/workflows/needs-info.yml` moves issues with a reply back to `needs-triage`, and closes those with no reply for 14 days.
 5. **Closing**: a closed issue keeps no `needs-*` label. Anyone closing an issue by hand removes `needs-triage` or `needs-info`, and the workflow removes any that are missed. The other labels stay, as a record of the decision.
-6. **Reopening**: if someone replies after an issue has closed, the workflow doesn't notice. If the maintainer reopens it, add `needs-triage`.
+
+   If the issue was finished, not closed as `wontfix` or for lack of a reply, its acceptance criteria also get checked off after it closes. Merging its PR usually closes it automatically, so this step is easy to miss. The maintainer checks them off, or an agent does once the maintainer agrees. If the issue has an agent brief (a comment written during triage), use only the brief's list. Any boxes in the issue body then stay empty, which is expected. Otherwise, use the list in the issue body. If there's no list, there's nothing to check off.
+
+   - Check a box only once that point has been verified. A merged PR isn't proof on its own.
+   - If a point can only be verified after merging, check it off then, even though the issue is already closed.
+   - If a point was dropped, not met or is still waiting to be verified, leave its box empty and say why in a comment.
+
+6. **Reopening**: if someone replies after an issue has closed, the workflow doesn't notice. If the maintainer reopens it, add `needs-triage` and uncheck any point that no longer holds.
