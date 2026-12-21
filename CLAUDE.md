@@ -17,7 +17,7 @@ Issues and specs live in this repo's GitHub Issues, managed with the `gh` CLI. S
 
 ### Triage labels
 
-The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. Read `docs/agents/triage-labels.md` before opening, labelling or closing an issue, or suggesting what to work on next.
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. Read `docs/agents/triage-labels.md` before opening, labelling or closing an issue, after merging a PR that closes one, or before suggesting what to work on next.
 
 ### Domain docs
 
