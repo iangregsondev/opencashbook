@@ -24,4 +24,5 @@ If figures change (calculations, rounding, tax or reports), show a worked exampl
 
 ## Related issues
 
-<!-- "Closes #123" for each issue this PR completes, plain "#123" for issues it only relates to. -->
+<!-- "Closes #123" for each issue this PR completes, plain "#123" for issues it only relates to.
+Every PR must close at least one approved issue, except small wording fixes. If this PR does only part of an issue, ask for that part to get its own issue. -->

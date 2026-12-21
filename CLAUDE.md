@@ -9,7 +9,7 @@ For every change to files in this repo:
 3. Work in a worktree, on a branch from `origin/main` numbered after the issue, such as `chore/1-short-name`.
 4. Leave changes uncommitted until the maintainer has reviewed them. Commit, push and open a PR only after they say so.
 
-Small wording fixes, such as typos and broken links, don't need an issue. Skip steps 1 and 2, and leave the number out of the branch name, such as `docs/fix-typo`.
+Small wording fixes, such as typos and broken links, don't need an issue. Skip steps 1 and 2, and leave the number out of the branch name, such as `docs/fix-typo`. The PR fails the `Issue approved` check until it's labelled `no-issue-needed`: suggest the label to the maintainer, and add it only after they agree.
 
 ## Agent skills
 

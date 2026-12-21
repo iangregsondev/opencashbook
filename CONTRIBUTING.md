@@ -38,13 +38,15 @@ The [triage lifecycle](docs/agents/triage-labels.md#lifecycle) has the full deta
 
 ## Before you open a PR
 
-Small wording fixes, such as typos and broken links, don't need an issue. Go straight to a PR.
+Small wording fixes, such as typos and broken links, don't need an issue. Go straight to a PR. The `Issue approved` check will fail at first, which is expected: it passes once the maintainer adds the `no-issue-needed` label.
 
 Every other PR starts from an issue labelled `ready-for-agent` or `ready-for-human`. That way the idea is agreed first, and nobody wastes their work.
 
 1. Find an issue with one of those labels, or open one and wait for it to get one.
 2. Comment to ask if you can take it.
 3. Start once it's assigned to you.
+
+Your PR must complete the whole issue and close it, with "Closes #123" in the description. If you want to do only part of an issue, ask in a comment for that part to get its own issue first.
 
 ## Opening a PR
 
