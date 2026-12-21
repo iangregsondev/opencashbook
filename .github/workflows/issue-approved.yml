@@ -8,6 +8,11 @@ name: Issue approved
 # `pull_request_target` runs the version of this file on `main`, so a PR can't change
 # its own check. Never check out or run code from the PR here.
 #
+# GitHub blocks `pull_request_target` on public repos by default. This check runs only
+# because an Actions policy (Settings → Actions → Policies) allows that event for this
+# file. Without the policy, the check never runs and every PR to `main` is blocked.
+# If you rename this file, update the policy too.
+#
 # The "Protect main" ruleset requires this check by its job name, "Issue approved".
 # If you rename the job, update the ruleset too, or every PR will be blocked.
 #
