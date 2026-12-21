@@ -5,8 +5,9 @@
 For every change to files in this repo:
 
 1. Open a GitHub issue first.
-2. Work in a worktree, on a branch from `origin/main` numbered after the issue, such as `chore/1-short-name`.
-3. Leave changes uncommitted until the maintainer has reviewed them. Commit, push and open a PR only after they say so.
+2. Check the issue is labelled `ready-for-agent` or `ready-for-human`. If it has neither, stop and tell the maintainer. See `docs/agents/triage-labels.md`.
+3. Work in a worktree, on a branch from `origin/main` numbered after the issue, such as `chore/1-short-name`.
+4. Leave changes uncommitted until the maintainer has reviewed them. Commit, push and open a PR only after they say so.
 
 ## Agent skills
 
@@ -16,7 +17,7 @@ Issues and specs live in this repo's GitHub Issues, managed with the `gh` CLI. S
 
 ### Triage labels
 
-The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. See `docs/agents/triage-labels.md`.
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. Read `docs/agents/triage-labels.md` before opening, labelling or closing an issue, or suggesting what to work on next.
 
 ### Domain docs
 

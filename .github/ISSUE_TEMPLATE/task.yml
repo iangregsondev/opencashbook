@@ -1,5 +1,6 @@
 name: Task
 description: Maintenance, such as docs, dependencies, refactoring or tooling
+labels: [needs-triage]
 body:
   - type: textarea
     id: goal
