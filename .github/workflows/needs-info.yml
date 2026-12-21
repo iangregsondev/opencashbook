@@ -41,6 +41,8 @@ jobs:
             Closing this because we asked for more information 14 days ago
             and haven't heard back. Thank you for the report. If you can add
             the details, reply here and we'll take another look.
+            The [contributing guide](https://github.com/iangregsondev/opencashbook/blob/main/CONTRIBUTING.md)
+            explains what a good report includes.
 
       # The stale action leaves its label on the issues it closes, and people who
       # close their own issue can't remove labels.
