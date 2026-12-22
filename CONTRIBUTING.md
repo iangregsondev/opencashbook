@@ -66,6 +66,29 @@ You can use AI. If you do:
 
 A PR its author can't explain may be closed.
 
+#### Claude Code
+
+This only matters if you use [Claude Code](https://code.claude.com/docs/en/overview), and it's optional.
+
+The repo turns on the [`cc-skills-golang`](https://github.com/samber/cc-skills-golang) plugin, so everyone working on the Go code has the same Go skills. Samuel Berthe (`samber` on GitHub) publishes it.
+
+Claude Code doesn't install it for you. Once you trust the folder, Claude Code knows where the plugin comes from, but `/plugin` shows it with an error until you [install it](https://code.claude.com/docs/en/plugins/install). To install it, once in each clone:
+
+1. Open Claude Code in the repo's folder and accept the trust dialog.
+2. From the same folder, run:
+
+   ```sh
+   claude plugin install cc-skills-golang@samber --scope project
+   ```
+
+Before you install it, know that:
+
+- It adds its list of skills to every Claude Code session in this repo, which leaves less room for everything else.
+- Every one of its skills lets Claude edit files and run any `git` or `go` command without asking, while that skill is in use. Some also allow `gh` and `curl`.
+- It doesn't update by itself. To get updates automatically, turn on auto-update for the `samber` marketplace in `/plugin`.
+
+If you don't install it, that's fine. Trusting the folder still adds the `samber` marketplace to your Claude Code, and `/plugin` keeps showing the plugin with an error, which you can ignore.
+
 ## License
 
 Your contributions come under the project's [license](LICENSE). There's nothing extra to sign.
