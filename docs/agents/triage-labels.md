@@ -37,3 +37,11 @@ Only the maintainer decides which triage label an issue gets. An agent can sugge
 `no-issue-needed` is a label for PRs, not issues. It makes the `Issue approved` check pass without an approved issue, and is meant for small wording fixes, such as typos and broken links.
 
 Only the maintainer decides whether a PR gets it. An agent can suggest it, but adds it only after the maintainer agrees. Adding it runs the check again automatically.
+
+## Labels added by automation
+
+Labels that start with `bot:` are added and removed by automation, not by people or agents.
+
+`bot:ai-assisted` is for PRs. `.github/workflows/ai-label.yml` adds it when the `**AI:**` line in the PR's description says AI was used, and removes it when the line says "None". If the line is missing or empty, the label doesn't change.
+
+If the label is wrong, correct the `**AI:**` line instead. The label then updates by itself.
