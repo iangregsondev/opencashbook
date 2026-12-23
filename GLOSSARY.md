@@ -6,6 +6,10 @@ Accounting software for small companies in Spain. These are the terms the projec
 
 ### People and companies
 
+**Owner**:
+The person or business that runs an opencashbook installation on their own server. An owner runs the server, while an **Administrator** manages users and companies inside the app. An owner isn't necessarily a **User**, and the word never means the owner of a **Company**.
+_Avoid_: Operator, host, customer
+
 **Company**:
 A business whose books are kept in opencashbook. Each company's books are separate from every other company's.
 _Avoid_: Organisation, tenant, workspace, account
