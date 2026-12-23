@@ -23,6 +23,7 @@ flowchart LR
 | Frontend | React, TypeScript, Vite, TanStack Query and Effect | See [ADR 0004](./adr/0004-go-and-react-in-one-program.md) and [ADR 0007](./adr/0007-effect-with-tanstack-query.md) |
 | Pages and links | TanStack Router | A link to a page that doesn't exist fails to compile |
 | Running tasks | Nx | It skips work that a change doesn't affect, such as the frontend checks after a change to Go only |
+| Monitoring | OpenTelemetry, off by default, with metrics that Prometheus can collect | See [ADR 0011](./adr/0011-monitoring-with-opentelemetry.md) |
 
 ## Layout
 
@@ -120,6 +121,12 @@ Receipt files are kept in a folder on the server, outside the app's container, s
 Uploads go through Connect RPC, with a size limit. Downloads, such as a receipt or a sales invoice's PDF, use an ordinary web address.
 
 Row-level security doesn't protect files in a folder. Before saving or sending one, Go must check that the user has access to its company.
+
+### Monitoring
+
+Owners can turn on metrics and traces. The app must work fully without them, and carry on if traces can't be delivered. A wrong setting stops the app at startup.
+
+Never put company, user or record IDs in metrics. Traces may contain IDs, but never financial or personal data. Always use placeholders such as `$1` in database queries, because the query text appears in traces. See [ADR 0011](./adr/0011-monitoring-with-opentelemetry.md).
 
 ### Money
 
