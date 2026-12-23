@@ -48,6 +48,10 @@ Every other PR starts from an issue labelled `ready-for-agent` or `ready-for-hum
 
 Your PR must complete the whole issue and close it, with "Closes #123" in the description. If you want to do only part of an issue, ask in a comment for that part to get its own issue first.
 
+### Dependency updates
+
+[Renovate](https://docs.renovatebot.com/) keeps dependencies up to date, so you don't need to open a PR for a new version. It opens its own PRs, labelled `bot:renovate`, and they don't need an issue. Its settings are in [`renovate.json`](renovate.json).
+
 ## Opening a PR
 
 Fill in the [PR template](.github/pull_request_template.md), which appears when you open one. Code, docs and PRs are in English.

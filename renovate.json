@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "group:allNonMajor puts all minor and patch updates in one PR, so there are fewer to review.",
+    "helpers:pinGitHubActionDigestsToSemver writes the full version beside each action's commit, such as v7.0.1. config:best-practices alone would write only v7.",
+    "customManagers:githubActionsVersions updates the versions in workflows that have a '# renovate:' comment above them.",
+    "config:best-practices uses fix(deps) for some updates. :semanticCommitTypeAll(chore) makes them all chore(deps).",
+    "minimumReleaseAge gives others time to spot a bad or malicious release. config:best-practices already waits 3 days for npm, and this does the same for everything else. Security fixes don't wait, except for GitHub Actions: we pin those to commits, and GitHub sends no security alerts for pinned actions.",
+    "gomodUpdateImportPaths changes the import paths in our Go code after a major update. Without it, Renovate also skips go mod tidy for those updates."
+  ],
+  "extends": [
+    "config:best-practices",
+    "group:allNonMajor",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "customManagers:githubActionsVersions",
+    "schedule:weekly",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "Europe/Madrid",
+  "labels": ["bot:renovate"],
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "These updates often have no release date, and without this they would wait forever. If there is a date, the 3 days still apply.",
+      "matchUpdateTypes": [
+        "bump",
+        "digest",
+        "lockFileMaintenance",
+        "lockfileUpdate",
+        "pin",
+        "pinDigest",
+        "replacement",
+        "rollback"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Major updates can break things, so each one waits for approval on the Dependency Dashboard. Security fixes don't wait, except for GitHub Actions.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
