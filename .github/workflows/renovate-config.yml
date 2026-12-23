@@ -1,0 +1,47 @@
+name: Renovate config
+
+# Checks that renovate.json is valid, using Renovate's own validator. A mistake in that
+# file can stop Renovate from opening any PRs.
+#
+# The validator doesn't notice a misspelt preset name in `extends`, so check those by
+# hand. If one gets through, Renovate stops and opens an issue here about it.
+#
+# This runs code from npm, so keep it on `pull_request` with read-only access.
+# Never move it to `pull_request_target`.
+#
+# The "Protect main" ruleset doesn't require this check, and must not: it only runs on
+# some PRs, so the others would wait for it forever.
+
+on:
+  pull_request:
+    paths:
+      - renovate.json
+      - .github/workflows/renovate-config.yml
+
+permissions: {}
+
+jobs:
+  renovate-config:
+    name: Renovate config
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The validator needs a newer Node than the runner's default.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # Naming the file makes this fail if renovate.json is moved or deleted. Named files
+      # are read as settings for a whole Renovate server, unless `--no-global` is used.
+      - name: Check renovate.json
+        run: npx --yes --package "renovate@$VALIDATOR_VERSION" -- renovate-config-validator --no-global renovate.json
+        env:
+          # Renovate finds this version by the comment below, and keeps it up to date.
+          # renovate: datasource=npm depName=renovate
+          VALIDATOR_VERSION: 45.44.4

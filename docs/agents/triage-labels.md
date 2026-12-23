@@ -18,9 +18,9 @@ Edit the "Label in our tracker" column to match whatever vocabulary you actually
 
 Only the maintainer decides which triage label an issue gets. An agent can suggest one, but adds or changes it only after the maintainer agrees. The automatic changes below decide nothing: they only put an issue back in the queue or close it.
 
-1. **Opening**: a new issue starts at `needs-triage`. The issue forms add it, but `gh issue create` doesn't use the forms, so add `--label needs-triage`. If the maintainer has already agreed the issue's content and label, use that label instead.
+1. **Opening**: a new issue starts at `needs-triage`. The issue forms add it, but `gh issue create` doesn't use the forms, so add `--label needs-triage`. If the maintainer has already agreed the issue's content and label, use that label instead. The exception is Renovate's "Dependency Dashboard" issue: it gets no triage label and stays open.
 2. **Triage**: the maintainer replaces `needs-triage` with one of the other four labels. If that is `wontfix`, close the issue with a comment giving the reason. When asked what to work on next, an agent also lists the `needs-triage` issues and suggests a label for each.
-3. **Starting work**: work starts only on `ready-for-agent` or `ready-for-human`. If an issue has neither, stop and tell the maintainer. The `Issue approved` check (`.github/workflows/issue-approved.yml`) enforces this on every PR to `main`: it fails unless every issue the PR closes is open and has one of those labels. Changing an issue's label doesn't run the check again, so afterwards press "Re-run" on any open PR that closes it, or edit the PR's description.
+3. **Starting work**: work starts only on `ready-for-agent` or `ready-for-human`. If an issue has neither, stop and tell the maintainer. The `Issue approved` check (`.github/workflows/issue-approved.yml`) enforces this on every PR to `main`: it fails unless every issue the PR closes is open and has one of those labels, apart from the [PRs with no issue](#prs-with-no-issue) below. Changing an issue's label doesn't run the check again, so afterwards press "Re-run" on any open PR that closes it, or edit the PR's description.
 4. **Waiting for information**: ask the question in a comment, and ask for the answer as a comment too, because an edited description can be missed. Make every other change to the issue, then add `needs-info` last: later comments and most other changes count as a reply. For a follow-up question, remove `needs-info`, ask, then add it again. Once a day, `.github/workflows/needs-info.yml` moves issues with a reply back to `needs-triage`, and closes those with no reply for 14 days.
 5. **Closing**: a closed issue keeps no `needs-*` label. Anyone closing an issue by hand removes `needs-triage` or `needs-info`, and the workflow removes any that are missed. The other labels stay, as a record of the decision.
 
@@ -38,6 +38,8 @@ Only the maintainer decides which triage label an issue gets. An agent can sugge
 
 Only the maintainer decides whether a PR gets it. An agent can suggest it, but adds it only after the maintainer agrees. Adding it runs the check again automatically.
 
+PRs opened by Renovate, which keeps dependencies up to date, pass the check without an issue or this label. The check trusts the PR's author, `renovate[bot]`, not the `bot:renovate` label.
+
 ## Labels added by automation
 
 Labels that start with `bot:` are added and removed by automation, not by people or agents.
@@ -45,3 +47,5 @@ Labels that start with `bot:` are added and removed by automation, not by people
 `bot:ai-assisted` is for PRs. `.github/workflows/ai-label.yml` adds it when the `**AI:**` line in the PR's description says AI was used, and removes it when the line says "None". If the line is missing or empty, the label doesn't change.
 
 If the label is wrong, correct the `**AI:**` line instead. The label then updates by itself.
+
+`bot:renovate` is for PRs. Renovate adds it to every PR it opens, so they're easy to find. The settings are in `renovate.json`.
