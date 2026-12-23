@@ -2,6 +2,11 @@
 
 <!-- What changed and why, shown rather than told: a file tree, diff sketch or list. Keep prose brief. -->
 
+**AI:**
+
+<!-- Which AI tool you used and what it did, such as "Claude Code: wrote the tests and reviewed the code".
+If you didn't use AI, write only "None". Anything else, even "No" or "N/A", labels this PR as AI-assisted. -->
+
 ## Evidence
 
 <!-- Before and after: a screenshot for visual changes, otherwise a test that failed and now passes, or command output. Use made-up data only. -->

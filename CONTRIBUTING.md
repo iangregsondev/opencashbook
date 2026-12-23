@@ -60,9 +60,11 @@ The maintainer can turn down any PR, even one that follows this guide.
 
 You can use AI. If you do:
 
-- Say so in the PR's Summary section, and what you used it for.
+- Say which tool you used and what it did, on the `**AI:**` line in the PR's Summary section.
 - Read, test and understand every line before you open the PR.
 - Answer questions about it in your own words.
+
+If you didn't use AI, write only "None" on that line.
 
 A PR its author can't explain may be closed.
 

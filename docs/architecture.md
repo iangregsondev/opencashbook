@@ -2,7 +2,7 @@
 
 How opencashbook is put together, where new code goes, and how it is run, tested and packaged. Terms are defined in the [glossary](../GLOSSARY.md), and the reasons behind the main decisions are in [docs/adr](./adr/).
 
-> **This is the plan. None of it is built yet.** Update this page when the code turns out differently.
+> **This is the plan. Only the scripts are built so far.** Update this page when the code turns out differently.
 
 ## Overview
 
@@ -77,6 +77,18 @@ Create a folder when there is a file to put in it, not before.
 
 Nx has no official Go plugin, so the Go files each task depends on are listed by hand.
 
+## Scripts
+
+Scripts are small programs that help run the project and aren't part of the app.
+
+- **Language:** plain JavaScript in `.mjs` files, which Node runs without a build step.
+- **Place:** `.github/scripts/`, if a workflow runs them.
+- **Tests:** beside the script, as `<script>.test.mjs`, using `node:test` and `node:assert/strict`.
+- **Packages:** no npm packages, unless agreed in the issue.
+- **Shell:** fine in a workflow for a few commands. Logic worth testing moves to a script.
+
+Anything owners run on their server is written in Go, in `cmd/opencashbook/`.
+
 ## How it behaves
 
 ### Signing in
@@ -124,6 +136,7 @@ PostgreSQL runs in Docker. Go and Vite run directly on your machine, and one com
 | Backend | Go tests, using a real PostgreSQL for anything that touches the database |
 | Frontend | Vitest |
 | Whole journeys, such as signing in | A few Playwright tests |
+| Scripts | `node:test`, beside the script |
 
 Tests must prove that one company's data can't be reached from another, and that each expected error reaches the frontend as the right one.
 
